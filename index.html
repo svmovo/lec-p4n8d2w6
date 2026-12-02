@@ -1,0 +1,1080 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JavaScript Basics &amp; DOM - Study Guide</title>
+<style>
+:root{--bg:#f4f6f8;--card:#fff;--ink:#1d2733;--mut:#5b6b7c;--pri:#04aa6d;--pri2:#059862;--dark:#282a35;--side:#e7e9eb;--code:#f6f8fa;--bad:#d9363e;--ok:#0a8f55;--yel:#ffe76a}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.8;font-size:17px}
+header{background:var(--dark);color:#fff;display:flex;align-items:center;gap:12px;padding:10px 16px;position:sticky;top:0;z-index:20}
+header h1{font-size:19px;margin:0;font-weight:600;flex:1}
+header h1 b{color:var(--pri)}
+#menu{display:none;background:var(--pri);border:0;color:#fff;font-size:20px;border-radius:6px;padding:4px 12px;cursor:pointer}
+#prog{height:4px;background:#444}#prog i{display:block;height:100%;width:0;background:var(--pri);transition:width .4s}
+.wrap{display:flex;align-items:flex-start;min-height:calc(100vh - 60px)}
+nav{width:270px;flex:none;background:var(--side);padding:12px 0;position:sticky;top:56px;height:calc(100vh - 56px);overflow:auto}
+nav h3{margin:14px 16px 4px;font-size:13px;color:var(--mut);text-transform:uppercase;letter-spacing:.5px}
+nav a{display:block;padding:6px 18px;color:#222;text-decoration:none;font-size:15px;border-right:4px solid transparent}
+nav a:hover{background:#d5d8db}
+nav a.on{background:var(--pri);color:#fff;border-right-color:var(--dark)}
+nav a .d{float:left;color:var(--ok);font-weight:700}
+nav a.on .d{color:#fff}
+main{flex:1;min-width:0;padding:22px;max-width:960px;margin:0 auto}
+.card{background:var(--card);border-radius:10px;padding:20px 24px;margin-bottom:20px;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+h2{margin:0 0 6px;font-size:28px;color:var(--dark)}
+h3.s{margin:22px 0 8px;color:var(--pri2);font-size:21px}
+.lec{display:inline-block;background:var(--dark);color:#fff;border-radius:20px;padding:0 12px;font-size:13px;margin-bottom:6px}
+pre,code{direction:ltr;text-align:left;font-family:Consolas,"Courier New",monospace}
+code{background:#e8ecef;padding:1px 6px;border-radius:4px;font-size:.92em;unicode-bidi:isolate}
+pre{background:var(--code);border-right:0;border-left:4px solid var(--pri);padding:12px 14px;border-radius:6px;overflow:auto;font-size:15px;line-height:1.55;margin:10px 0}
+.tip,.warn{border-radius:8px;padding:10px 14px;margin:12px 0}
+.tip{background:#e7f6ee;border-right:5px solid var(--pri)}
+.warn{background:#fff4d6;border-right:5px solid #f0b400}
+table{border-collapse:collapse;width:100%;margin:10px 0;font-size:15px}.card{overflow-x:auto}
+th,td{border:1px solid #d6dbe0;padding:6px 10px;text-align:right}
+td.l,th.l{direction:ltr;text-align:left}
+th{background:var(--dark);color:#fff}
+tr:nth-child(even) td{background:#f4f6f8}
+ul{padding-right:22px}li{margin:3px 0}
+.try{border:1px solid #cfd5da;border-radius:8px;margin:12px 0;overflow:hidden;background:#fff}
+.try .bar{background:var(--dark);color:#fff;padding:6px 12px;font-size:14px;display:flex;gap:8px;align-items:center}
+.try .bar span{flex:1}
+.try textarea{width:100%;direction:ltr;text-align:left;font-family:Consolas,monospace;font-size:14px;border:0;padding:10px;min-height:150px;resize:vertical;background:#fbfbfb;outline:0;display:block}
+.try iframe{width:100%;height:170px;border:0;border-top:1px dashed #bbb;background:#fff;display:block}
+button.b{background:var(--pri);color:#fff;border:0;border-radius:6px;padding:8px 18px;font-size:15px;cursor:pointer;font-family:inherit}
+button.b:hover{background:var(--pri2)}button.g{background:#6b7785}
+.try button.b{padding:3px 14px}
+.q{border:1px solid #dfe4e8;border-radius:8px;padding:12px 16px;margin:12px 0}
+.q .qt{font-weight:600;margin-bottom:6px}
+.q label{display:block;padding:6px 10px;border-radius:6px;cursor:pointer;margin:3px 0;border:1px solid transparent}
+.q label:hover{background:#eef2f4}
+.q.done label{cursor:default}
+.q label.ok{background:#d9f3e5;border-color:var(--ok)}
+.q label.no{background:#fbdfe0;border-color:var(--bad)}
+.q .ex{display:none;margin-top:6px;background:#f1f4f7;padding:8px 12px;border-radius:6px;font-size:15px}
+.q.done .ex{display:block}
+.score{font-size:20px;font-weight:700;margin:10px 0}
+.exr{border:1px solid #dfe4e8;border-radius:8px;padding:14px 16px;margin:14px 0}
+.exr textarea{width:100%;direction:ltr;text-align:left;font-family:Consolas,monospace;font-size:14px;min-height:110px;border:1px solid #cfd5da;border-radius:6px;padding:8px}
+.exr input[type=text]{width:100%;direction:ltr;text-align:left;font-family:Consolas,monospace;padding:8px;border:1px solid #cfd5da;border-radius:6px;font-size:15px}
+.res{margin-top:8px;font-size:15px;direction:ltr;text-align:left;white-space:pre-wrap}
+.res .p{color:var(--ok)}.res .f{color:var(--bad)}
+details{margin-top:8px}summary{cursor:pointer;color:var(--pri2);font-weight:600}
+.nextp{display:flex;justify-content:space-between;gap:10px;margin-top:16px}
+.hero{background:linear-gradient(135deg,#282a35,#04aa6d);color:#fff;border-radius:12px;padding:30px 26px;margin-bottom:20px}
+.hero h2{color:#fff;font-size:32px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.grid a{display:block;background:#fff;border-radius:10px;padding:14px 16px;text-decoration:none;color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.1);border-top:4px solid var(--pri)}
+.grid a:hover{transform:translateY(-2px)}
+.grid a small{color:var(--mut);display:block}
+@media(max-width:860px){
+ #menu{display:block}
+ nav{position:fixed;right:0;top:56px;z-index:30;transform:translateX(100%);transition:.25s;box-shadow:-4px 0 14px rgba(0,0,0,.3)}
+ nav.open{transform:none}
+ main{padding:12px}.card{padding:16px}
+ h2{font-size:24px}
+}
+</style>
+</head>
+<body>
+<header><button id="menu" aria-label="menu">&#9776;</button><h1><b>JS</b> Study Guide &middot; Lecture 4 &amp; 5</h1><span id="pct" style="font-size:14px"></span></header>
+<div id="prog"><i></i></div>
+<div class="wrap"><nav id="nav"></nav><main id="main"></main></div>
+
+<script>
+/* ---------- helpers ---------- */
+var $=function(s,r){return (r||document).querySelector(s)};
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function fixc(s){return s.replace(/<\\\//g,'</').replace(/<!-\\-/g,'<!--')}
+function inl(s){return s.replace(/\[\[(.+?)\]\]/g,function(_,c){return '<code>'+esc(fixc(c))+'</code>'})}
+var tid=0;
+function render2(src){
+  var re=/~~~(run)?\n([\s\S]*?)\n~~~/g,last=0,m,out='';
+  while((m=re.exec(src))){
+    out+=inl(src.slice(last,m.index));
+    var code=fixc(m[2]);
+    if(m[1]){var id='t'+(tid++);
+      out+='<div class="try"><div class="bar"><span>Try it Yourself</span><button class="b" data-run="'+id+'">Run &#9654;</button><button class="b g" data-reset="'+id+'">Reset</button></div><textarea id="'+id+'" spellcheck="false" data-orig="'+esc(code).replace(/"/g,'&quot;')+'">'+esc(code)+'</textarea><iframe id="'+id+'f" sandbox="allow-scripts allow-modals allow-forms"></iframe></div>';
+    } else out+='<pre>'+esc(code)+'</pre>';
+    last=re.lastIndex;
+  }
+  return out+inl(src.slice(last));
+}
+function runTry(id){var t=document.getElementById(id);document.getElementById(id+'f').srcdoc=t.value}
+document.addEventListener('click',function(e){
+  var b=e.target.closest('button');if(!b)return;
+  if(b.dataset.run)runTry(b.dataset.run);
+  if(b.dataset.reset){var t=document.getElementById(b.dataset.reset);t.value=t.dataset.orig;runTry(b.dataset.reset)}
+});
+function store(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem(k));localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}}
+
+/* ---------- content ---------- */
+var S=[];
+function sec(id,lec,title,body,quiz,ex){S.push({id:id,lec:lec,title:title,body:String.raw`${''}`+body,quiz:quiz,ex:ex})}
+</script>
+<script>
+/* Content is split in a second script block for readability */
+function R(s){return s} 
+sec('intro',4,'1. Origins & Uses of JavaScript',String.raw`
+<h3 class="s">الأصل (Origins)</h3>
+<ul>
+<li>JavaScript اتعملت أول حاجة في <b>Netscape</b> باسم <b>LiveScript</b>.</li>
+<li>سنة <b>1995</b> بقت joint venture بين Netscape و Sun واتغير اسمها لـ <b>JavaScript</b>.</li>
+<li>دلوقتي معمولها standardization من <b>ECMA</b> (European Computer Manufacturers Association) باسم <b>ECMA-262</b>.</li>
+<li>هي <b>XHTML-embedded scripting language</b>، يعني بتتكتب جوه صفحة الـ HTML. والدكتور بيسمي الكود <b>scripts</b> مش programs.</li>
+</ul>
+<h3 class="s">JavaScript vs Java</h3>
+<div class="warn">الاتنين مرتبطين <b>بالـ syntax بس</b>. غير كده مفيش علاقة!</div>
+<table><tr><th>JavaScript</th><th>Java</th></tr>
+<tr><td>Dynamically typed (أي variable ينفع يتستخدم لأي حاجة)</td><td>Statically typed</td></tr>
+<tr><td>Interpreted: الكود جوه الـ XHTML ومفيش compilation</td><td>Compiled</td></tr>
+<tr><td>دعمها للـ objects مختلف جداً</td><td>Class-based</td></tr></table>
+<h3 class="s">بتستخدم في إيه (Uses)</h3>
+<ul>
+<li>نقل جزء من الـ <b>load</b> من الـ server للـ client.</li>
+<li>التفاعل مع المستخدم من خلال الـ forms: الـ events بيتم اكتشافها بسهولة، ومثال: <b>validate user input</b>.</li>
+<li>الـ <b>DOM</b> بيخلينا نعمل dynamic HTML documents بـ JavaScript.</li>
+</ul>
+<h3 class="s">بتتنفذ فين (Execution)</h3>
+<ul>
+<li>الـ scripts بتتنفذ <b>بالكامل في الـ browser</b>.</li>
+<li>بعد ما الصفحة تتحمل مفيش تبادل معلومات مع الـ server (مع إن الـ JavaScript تقدر تبعت HTTP requests وتحمل صفحات تانية).</li>
+<li>مش محتاجة <b>Java VM</b>، علشان كده بتبقى <b>سريعة</b> غالباً.</li>
+</ul>
+<h3 class="s">إزاي نحطها في الصفحة (Embedding)</h3>
+~~~run
+<html>
+<body>
+  <script type="text/javascript">
+    document.write("Hello from an embedded script!");
+  <\/script>
+</body>
+</html>
+~~~
+<p>أو <b>indirectly</b> من ملف خارجي بالـ [[src]] attribute:</p>
+~~~
+<script type="text/javascript" src="myScript.js">
+<\/script>
+~~~
+`,[
+['مين اللي طور JavaScript في الأول وباسم إيه؟',['Sun باسم Java','Netscape باسم LiveScript','Microsoft باسم JScript','W3C باسم DOM'],1,'اتطورت في Netscape باسم LiveScript وبعدين اتسمت JavaScript سنة 1995.'],
+['JavaScript standardized تحت اسم إيه؟',['ECMA-262','W3C-1998','ISO-Java','DOM-4'],0,'ECMA-262 من European Computer Manufacturers Association.'],
+['العلاقة بين JavaScript و Java إيه؟',['نفس اللغة','related through syntax فقط','Java هي اللي بتنفذ JavaScript','JavaScript compiled لـ Java bytecode'],1,'الاتنين مرتبطين بالـ syntax بس.'],
+['JavaScript بتتنفذ فين؟',['على الـ server','في الـ browser بالكامل','في Java VM','في الـ database'],1,'Executed entirely by the browser ومش محتاجة Java VM.'],
+['أي واحدة صح عن JavaScript؟',['Statically typed','Compiled','Interpreted و dynamically typed','محتاجة compilation قبل التنفيذ'],2,'Interpreted ومفيش compilation، والـ type بيتحدد وقت التنفيذ.'],
+['الـ attribute اللي بنحط بيه script من ملف خارجي هو:',['href','link','src','file'],2,'<script src="myScript.js">']
+],[
+{t:'اكتب function اسمها isEven(n) ترجع true لو n زوجي (استخدم %).',name:'isEven',start:'function isEven(n) {\n  // your code\n}',tests:[[[4],true],[[7],false],[[0],true],[[13],false]],sol:'function isEven(n) {\n  return n % 2 == 0;\n}',hint:'الزوجي باقي قسمته على 2 يساوي 0.'}
+]);
+
+sec('syntax',4,'2. Syntactic Characteristics',String.raw`
+<h3 class="s">قواعد الكتابة</h3>
+<ul>
+<li><b>Identifier</b> (اسم variable أو function) بيبدأ بـ <b>letter</b> أو <b>underscore</b> ويتبعه أي عدد من letters و underscores و digits.</li>
+<li>الـ JavaScript <b>case sensitive</b>: [[Sum]] غير [[sum]].</li>
+<li>فيه حوالي <b>25 reserved word</b> بالإضافة لكلمات محجوزة للمستقبل (future reserved words).</li>
+<li>الـ <b>comments</b> نوعين: [[// single line]] و [[/* ... */]] (multi-line).</li>
+</ul>
+~~~run
+<script>
+// single line comment
+/* multi
+   line comment */
+var myName = "Sam";
+var MyName = "Different variable";   // case sensitive
+document.write(myName + " / " + MyName);
+<\/script>
+~~~
+<h3 class="s">إخفاء الـ script من الـ browsers القديمة</h3>
+<p>الـ browsers اللي مفيهاش JavaScript interpreter بنخبي الكود عنها جوه HTML comment خاص:</p>
+~~~
+<!-\-
+-- JavaScript script --
+//-->
+~~~
+<div class="tip">الـ identifier ممكن يبدأ بـ letter أو underscore، <b>مش digit</b>. يعني [[2fast]] غلط و [[_fast2]] صح.</div>
+`,[
+['أي identifier من دول صح؟',['2total','_total2','total-2','my name'],1,'يبدأ بـ letter أو underscore ويكمل letters/underscores/digits.'],
+['هل JavaScript case sensitive؟',['أيوه','لأ','في الـ variables بس','في الـ functions بس'],0,'Case sensitive: Total و total مختلفين.'],
+['أي واحدة multi-line comment؟',['// text','/* text */','# text','<!-\- text'],1,'/* ... */ للـ multi-line و // للسطر الواحد.'],
+['ليه بنحط الـ script جوه <!-\- ... //-->؟',['علشان يتنفذ أسرع','علشان نخبيه من browsers مفيهاش JavaScript interpreter','علشان نعمل comment للـ HTML كله','علشان نفعّل الـ security'],1,'الـ scripts usually hidden from browsers that do not include JavaScript interpreters.']
+],[
+{t:'اكتب function اسمها fixName(s) ترجع الـ string بعد تحويلها كلها lowercase (استخدم method من الـ String).',name:'fixName',start:'function fixName(s) {\n  \n}',tests:[[['SAMEH'],'sameh'],[['JavaScript'],'javascript']],sol:'function fixName(s) {\n  return s.toLowerCase();\n}',hint:'toLowerCase()'}
+]);
+
+sec('vars',4,'3. Primitives & Variables',String.raw`
+<h3 class="s">الـ 5 Primitive Types</h3>
+<p>أي primitive value ليها واحد من خمس أنواع:</p>
+<table><tr><th class="l">Type</th><th>ملاحظات</th></tr>
+<tr><td class="l">Number</td><td>كل الأرقام بتتخزن <b>double-precision floating point</b></td></tr>
+<tr><td class="l">String</td><td>الـ literals بتتحط بين [[' ']] أو [[" "]]</td></tr>
+<tr><td class="l">Boolean</td><td>[[true]] و [[false]]</td></tr>
+<tr><td class="l">Undefined</td><td>القيمة الوحيدة: [[undefined]]</td></tr>
+<tr><td class="l">Null</td><td>القيمة الوحيدة: [[null]]</td></tr></table>
+<p>الـ Number و String و Boolean ليهم <b>wrapper objects</b> (Number, String, Boolean).</p>
+<h3 class="s">تعريف الـ Variables</h3>
+<ul>
+<li>JavaScript <b>dynamically typed</b>: أي variable ينفع يستخدم لأي حاجة، والـ <b>interpreter</b> هو اللي بيحدد النوع في كل استخدام.</li>
+<li>التعريف بـ [[var]] أو [[let]].</li>
+<li>الـ [[let]] ليها <b>Block Scope</b>، أما [[var]] <b>لأ</b>.</li>
+</ul>
+~~~run
+<script>
+var sum = 0, today = "Monday", flag = false;
+document.write(typeof sum + " " + typeof today + " " + typeof flag + "<br>");
+sum = "now I'm a string";          // dynamic typing
+document.write(typeof sum + "<br>");
+
+if (true) { var a = 1; let b = 2; }
+document.write("var a = " + a + "<br>");
+document.write("let b = " + (typeof b));   // b is not visible outside the block
+<\/script>
+~~~
+`,[
+['كام primitive type في JavaScript؟',['3','4','5','6'],2,'Number, String, Boolean, Undefined, Null.'],
+['الأرقام في JavaScript بتتخزن إزاي؟',['integer 32-bit','double-precision floating point','decimal','حسب الـ declaration'],1,'كل الـ numeric values double-precision floating point.'],
+['الفرق بين var و let؟',['let ليها block scope و var لأ','var ليها block scope و let لأ','مفيش فرق','let للـ strings بس'],0,'let can have block scope but var cannot.'],
+['إيه معنى dynamically typed؟',['لازم نكتب type مع كل variable','أي variable ينفع يستخدم لأي حاجة والـ interpreter بيحدد النوع','الـ types بتتحدد وقت الـ compile','مفيش types'],1,'الـ interpreter determines the type of a particular occurrence of a variable.'],
+['القيمة الوحيدة للـ Null type هي:',['0','undefined','null','""'],2,'The only Null value is null.'],
+['اللي مش من الـ primitives:',['Number','Boolean','Array','Undefined'],2,'الـ Array object مش primitive type.']
+],[
+{t:'اكتب function اسمها typeName(x) ترجع نوع x كـ string باستخدام typeof.',name:'typeName',start:'function typeName(x) {\n  \n}',tests:[[[5],'number'],[['hi'],'string'],[[true],'boolean'],[[undefined],'undefined']],sol:'function typeName(x) {\n  return typeof x;\n}',hint:'return typeof x;'}
+]);
+
+sec('ops',4,'4. Operators, Math & Number',String.raw`
+<h3 class="s">Numeric Operators و الـ Precedence</h3>
+<p>الأوائل في الجدول ليهم <b>أعلى precedence</b>:</p>
+<table><tr><th class="l">Operator</th><th class="l">Associativity</th></tr>
+<tr><td class="l">++ , -- , unary -</td><td class="l">Right (though it is irrelevant)</td></tr>
+<tr><td class="l">* , / , %</td><td class="l">Left</td></tr>
+<tr><td class="l">binary + , binary -</td><td class="l">Left</td></tr></table>
+~~~run
+<script>
+document.write(2 + 3 * 4 + "<br>");     // 14  (* before +)
+document.write((2 + 3) * 4 + "<br>");   // 20
+document.write(10 % 3 + "<br>");        // 1
+document.write(20 / 4 * 2 + "<br>");    // 10 (left to right)
+var x = 5; x++;
+document.write(x + " " + -x);           // 6 -6
+<\/script>
+~~~
+<h3 class="s">Math Object</h3>
+<p>بيوفر: [[floor]], [[round]], [[max]], [[min]], الـ trig functions وغيرها. مثال: [[Math.cos(x)]].</p>
+~~~run
+<script>
+document.write(Math.floor(4.9) + " " + Math.round(4.5) + " " + Math.max(3, 9, 2) + " " + Math.min(3, 9, 2));
+<\/script>
+~~~
+<h3 class="s">Number Object (properties)</h3>
+<table><tr><th class="l">Property</th><th>Meaning</th></tr>
+<tr><td class="l">MAX_VALUE</td><td>أكبر رقم ممكن تمثيله</td></tr>
+<tr><td class="l">MIN_VALUE</td><td>أصغر رقم ممكن تمثيله</td></tr>
+<tr><td class="l">NaN</td><td>Not a number</td></tr>
+<tr><td class="l">POSITIVE_INFINITY</td><td>قيمة خاصة بتمثل infinity</td></tr>
+<tr><td class="l">NEGATIVE_INFINITY</td><td>قيمة خاصة بتمثل سالب infinity</td></tr>
+<tr><td class="l">PI</td><td>قيمة π</td></tr></table>
+<div class="warn">في السلايد PI مكتوبة في جدول الـ Number properties. (في JavaScript الفعلي بتتكتب [[Math.PI]]، بس لو اتسألت من السلايد جاوب زي السلايد.)</div>
+<h3 class="s">NaN</h3>
+<ul>
+<li>حسب السلايد: أي عملية حسابية بتعمل <b>overflow</b> بترجع [[NaN]].</li>
+<li>الـ [[NaN]] <b>مش == لأي رقم، حتى نفسها</b>.</li>
+<li>الاختبار بيتم بـ [[isNaN(x)]].</li>
+</ul>
+~~~run
+<script>
+var n = "abc" * 2;
+document.write(n + "<br>");
+document.write((n == n) + "<br>");     // false
+document.write(isNaN(n));              // true
+<\/script>
+~~~
+`,[
+['أي operator ليه أعلى precedence؟',['binary +','*','++','كلهم نفس الـ precedence'],2,'++ و -- و unary - الأعلى، بعدين * / %، بعدين binary + و -.'],
+['ناتج 2 + 3 * 4؟',['20','14','24','9'],1,'الضرب الأول: 3*4=12 ثم +2 = 14.'],
+['ناتج 10 % 3؟',['3','0','1','3.33'],2,'% هو الباقي: 10 = 3*3 + 1.'],
+['إزاي نتأكد إن x قيمتها NaN؟',['x == NaN','x === NaN','isNaN(x)','x.isNaN'],2,'NaN مش بتساوي أي حاجة حتى نفسها، فنستخدم isNaN(x).'],
+['NaN == NaN بترجع؟',['true','false','NaN','error'],1,'NaN is not == to any number, not even itself.'],
+['حسب السلايد، الـ arithmetic operation اللي بتعمل overflow بترجع؟',['0','null','NaN','undefined'],2,'An arithmetic operation that creates overflow returns NaN (حسب السلايد).'],
+['أي واحدة من الـ Math object functions المذكورة في السلايد؟',['floor','push','charAt','getDay'],0,'floor, round, max, min, trig functions.']
+],[
+{t:'اكتب function اسمها area(r) ترجع مساحة الدائرة (π × r × r). استخدم Math.PI.',name:'area',start:'function area(r) {\n  \n}',tests:[[[1],Math.PI],[[2],Math.PI*4],[[0],0]],sol:'function area(r) {\n  return Math.PI * r * r;\n}',hint:'Math.PI * r * r'},
+{t:'اكتب function اسمها biggest(a,b,c) ترجع أكبر رقم من التلاتة باستخدام Math.max.',name:'biggest',start:'function biggest(a, b, c) {\n  \n}',tests:[[[1,5,3],5],[[9,2,4],9],[[-1,-5,-3],-1]],sol:'function biggest(a, b, c) {\n  return Math.max(a, b, c);\n}',hint:'Math.max(a, b, c)'}
+]);
+
+sec('strings',4,'5. String, Coercion & Date',String.raw`
+<h3 class="s">String Object</h3>
+<p>عدد الحروف متخزن في الـ [[length]] property:</p>
+~~~
+var str = "George";
+var len = str.length;      // 6
+~~~
+<table><tr><th class="l">Method</th><th class="l">Parameters</th><th>Result</th></tr>
+<tr><td class="l">charAt</td><td class="l">A number</td><td>الحرف اللي في الـ position ده</td></tr>
+<tr><td class="l">indexOf</td><td class="l">One-character string</td><td>الـ position بتاع الحرف في الـ String</td></tr>
+<tr><td class="l">substring</td><td class="l">Two numbers</td><td>الجزء من الـ position الأول للتاني</td></tr>
+<tr><td class="l">toLowerCase</td><td class="l">None</td><td>بيحول لـ lowercase</td></tr>
+<tr><td class="l">toUpperCase</td><td class="l">None</td><td>بيحول لـ uppercase</td></tr></table>
+~~~run
+<script>
+var s = "George";
+document.write(s.length + "<br>");          // 6
+document.write(s.charAt(0) + "<br>");       // G
+document.write(s.indexOf("r") + "<br>");    // 3
+document.write(s.substring(1, 4) + "<br>"); // eor  (index 1 up to, not including, 4)
+document.write(s.toUpperCase() + " " + s.toLowerCase());
+<\/script>
+~~~
+<div class="tip">الـ index بيبدأ من <b>0</b>. والـ [[substring(1,4)]] بتاخد من 1 لحد قبل 4.</div>
+<h3 class="s">Coercion (التحويل التلقائي)</h3>
+<ul>
+<li>الـ [[+]] هو <b>catenation operator</b> للـ strings: لو واحد من الـ operands string يبقى <b>catenation</b> والرقم بيتحول لـ string.</li>
+<li>باقي الـ numeric operators (غير +) بتحول الـ strings لأرقام.</li>
+<li>لو الـ string مينفعش يتحول لرقم، النتيجة <b>NaN</b>.</li>
+</ul>
+~~~run
+<script>
+document.write("August" + 1977 + "<br>");   // August1977
+document.write(7 * "3" + "<br>");           // 21
+document.write("5" + 3 + "<br>");           // 53
+document.write("5" * 3 + "<br>");           // 15
+document.write("5" - 2 + "<br>");           // 3
+document.write("abc" * 3);                  // NaN
+<\/script>
+~~~
+<h3 class="s">Date Object</h3>
+<p>بنعمل واحد بالـ constructor من غير parameters: [[var today = new Date();]]</p>
+<table><tr><th class="l">Method</th><th>بترجع</th></tr>
+<tr><td class="l">toLocaleString</td><td>string بالتاريخ</td></tr>
+<tr><td class="l">getDate</td><td>اليوم في الشهر</td></tr>
+<tr><td class="l">getMonth</td><td>الشهر <b>(0 - 11)</b></td></tr>
+<tr><td class="l">getDay</td><td>اليوم في الأسبوع <b>(0 - 6)</b></td></tr>
+<tr><td class="l">getFullYear</td><td>السنة</td></tr>
+<tr><td class="l">getTime</td><td>milliseconds من 1 Jan 1970</td></tr>
+<tr><td class="l">getHours</td><td>الساعة (0 - 23)</td></tr>
+<tr><td class="l">getMinutes</td><td>الدقائق (0 - 59)</td></tr>
+<tr><td class="l">getMilliseconds</td><td>الـ millisecond (0 - 999)</td></tr></table>
+~~~run
+<script>
+var today = new Date();
+document.write(today.toLocaleString() + "<br>");
+document.write("Month index: " + today.getMonth() + "<br>");
+document.write("Day of week index: " + today.getDay() + "<br>");
+document.write("Year: " + today.getFullYear() + " Hours: " + today.getHours());
+<\/script>
+~~~
+`,[
+['ناتج "August" + 1977؟',['"August1977"','1977','NaN','error'],0,'+ مع string يبقى catenation.'],
+['ناتج 7 * "3"؟',['"73"','21','NaN','error'],1,'* بيحول الـ string لرقم: 21.'],
+['ناتج "5" + 3؟',['8','"53"','NaN','53 كرقم'],1,'+ مع string = catenation فالنتيجة string "53".'],
+['ناتج "5" * 3؟',['"53"','15','NaN','8'],1,'* بيحول "5" لرقم فالنتيجة 15.'],
+['ناتج "hello" * 2؟',['"hello2"','0','NaN','error'],2,'لو الـ string مينفعش يتحول لرقم الناتج NaN.'],
+['"George".charAt(0) بترجع؟',['"G"','"e"','0','"George"'],0,'charAt(number) بترجع الحرف في الـ position (بيبدأ من 0).'],
+['"George".indexOf("r") بترجع؟',['1','2','3','"r"'],2,'G=0, e=1, o=2, r=3 فالـ position هو 3.'],
+['getMonth() بترجع إيه لشهر يناير؟',['0','1','12','11'],0,'getMonth بترجع 0 - 11 فـ January = 0.'],
+['getDay() مداها؟',['0 - 6','1 - 7','0 - 30','1 - 31'],0,'اليوم في الأسبوع (0 - 6).'],
+['getTime() بترجع؟',['الساعة','عدد milliseconds من January 1, 1970','اسم اليوم','السنة'],1,'milliseconds since January 1, 1970.'],
+['"Hello".substring(1,3) بترجع؟',['"el"','"ell"','"He"','"llo"'],0,'من index 1 لحد قبل 3: "el".']
+],[
+{t:'اكتب function اسمها firstLast(s) ترجع أول حرف + آخر حرف في الـ string. مثال "George" ترجع "Ge".',name:'firstLast',start:'function firstLast(s) {\n  \n}',tests:[[['George'],'Ge'],[['abc'],'ac'],[['Hello'],'Ho']],sol:'function firstLast(s) {\n  return s.charAt(0) + s.charAt(s.length - 1);\n}',hint:'charAt(0) و charAt(s.length - 1)'},
+{t:'اكتب function اسمها capitalize(s) ترجع الـ string وأول حرف uppercase والباقي lowercase. مثال "jAVA" ترجع "Java".',name:'capitalize',start:'function capitalize(s) {\n  \n}',tests:[[['jAVA'],'Java'],[['hello'],'Hello'],[['WORLD'],'World']],sol:'function capitalize(s) {\n  return s.charAt(0).toUpperCase() + s.substring(1).toLowerCase();\n}',hint:'استخدم charAt(0).toUpperCase() و substring(1).toLowerCase()'}
+]);
+
+sec('output',4,'6. Screen Output',String.raw`
+<p>الـ JavaScript بتمثل الـ document بالـ <b>Document object</b>، والـ browser display window بالـ <b>Window object</b>. الـ Window عنده property اسمها [[document]] وproperty اسمها [[window]].</p>
+<h3 class="s">document.write</h3>
+<ul>
+<li>الـ Document object عنده method اسمها [[write]] بتعمل content ديناميكي.</li>
+<li>الـ parameter هو <b>string</b> غالباً بيتجمع من أجزاء وvariables.</li>
+<li>بيتبعت للـ browser فينفع يبقى أي حاجة تظهر في XHTML (tags كمان).</li>
+</ul>
+~~~run
+<script>
+var result = 42;
+document.write("Answer: " + result + "<br />");
+document.write("<b>Bold</b> text works too");
+<\/script>
+~~~
+<h3 class="s">الـ 3 Dialog Boxes (Window methods)</h3>
+<table><tr><th class="l">Method</th><th>بتعمل إيه</th><th>بترجع</th></tr>
+<tr><td class="l">alert("msg")</td><td>بتعرض الـ parameter + زرار <b>OK</b> بس. الـ parameter plain text مش XHTML. بتستنى المستخدم يدوس OK</td><td>-</td></tr>
+<tr><td class="l">confirm("msg")</td><td>بتعرض الـ parameter + زرارين <b>OK و Cancel</b>، وبتستنى</td><td><b>Boolean</b> (OK = true / Cancel = false)</td></tr>
+<tr><td class="l">prompt("msg", "default")</td><td>بتعرض الـ string + <b>text box</b> + زرارين OK و Cancel. الـ parameter التاني هو الـ <b>default response</b> لو المستخدم داس OK من غير ما يكتب</td><td>اللي المستخدم كتبه (string)</td></tr></table>
+~~~run
+<script>
+alert("The sum is: " + (2 + 3) + "\n");
+var ok = confirm("Do you want to continue this download?");
+document.write("confirm returned: " + ok + "<br>");
+var x = prompt("What is your name?", "Sam");
+document.write("prompt returned: " + x);
+<\/script>
+~~~
+`,[
+['الـ method اللي بتعرض زرار OK بس؟',['alert','confirm','prompt','write'],0,'alert بتعرض الرسالة وزرار OK.'],
+['confirm بترجع إيه؟',['string','Boolean','number','undefined'],1,'Boolean حسب الزرار: OK = true, Cancel = false.'],
+['prompt بترجع إيه؟',['Boolean','اللي المستخدم كتبه','دايماً OK','null دايماً'],1,'بترجع النص اللي المستخدم كتبه.'],
+['الـ parameter التاني في prompt هو؟',['عنوان الـ dialog','default response لو داس OK من غير كتابة','عدد المحاولات','الـ type'],1,'second parameter is for a default response.'],
+['alert parameter بيكون؟',['XHTML','plain text','number فقط','Boolean'],1,'Parameter is plain text, not XHTML.'],
+['الـ method اللي بتكتب HTML في الصفحة؟',['alert()','window.print()','document.write()','confirm()'],2,'document.write dynamically creates content.']
+],[
+{t:'اكتب function اسمها greet(name) ترجع الـ string "Hello, " + name + "!". مثال greet("Sam") ترجع "Hello, Sam!".',name:'greet',start:'function greet(name) {\n  \n}',tests:[[['Sam'],'Hello, Sam!'],[['Ali'],'Hello, Ali!']],sol:'function greet(name) {\n  return "Hello, " + name + "!";\n}',hint:'استخدم + للـ catenation'}
+]);
+
+sec('control',4,'7. Control Statements & Loops',String.raw`
+<h3 class="s">Control Expressions (3 أنواع)</h3>
+<p><b>1) Primitive values:</b></p>
+<ul><li>لو <b>string</b>: true إلا لو كانت <b>empty</b> أو [[ "0" ]].</li><li>لو <b>number</b>: true إلا لو <b>zero</b>.</li></ul>
+<p><b>2) Relational expressions:</b> الستة المعتادة [[==  !=  <  >  <=  >=]]</p>
+<ul>
+<li>الـ operands بيحصلهم coercion لو لزم.</li>
+<li>لو واحد string والتاني number: بيحاول يحول الـ string لرقم.</li>
+<li>لو واحد Boolean والتاني لأ: الـ Boolean بيتحول لرقم (1 أو 0).</li>
+<li>الاتنين الغريبين: [[===]] و [[!==]] نفس [[==]] و [[!=]] <b>بس من غير أي coercion</b> (لازم الـ operands تبقى identical).</li>
+</ul>
+<p><b>3) Compound expressions:</b> [[&&]] و [[||]] و [[!]]</p>
+~~~run
+<script>
+document.write((5 == "5") + " " + (5 === "5") + "<br>");     // true false
+document.write((true == 1) + " " + (true === 1) + "<br>");   // true false
+document.write(("10" < 9) + "<br>");                         // false (10 < 9)
+document.write((0 ? "T" : "F") + ("" ? "T" : "F") + ("0" ? "T" : "F") + ("abc" ? "T" : "F"));  // FFFT
+<\/script>
+~~~
+<div class="warn">انتبه: الـ string [[ "0" ]] تعتبر <b>false</b> في الـ control expression حسب السلايد.</div>
+<h3 class="s">Conditionals</h3>
+~~~run
+<script>
+var a = 5, b = 9;
+if (a > b)
+  document.write("a is greater than b <br />");
+else {
+  a = b;
+  document.write("a was not greater than b, now they are equal <br />");
+}
+var day = 2;
+switch (day) {
+  case 0: document.write("Sunday"); break;
+  case 1: document.write("Monday"); break;
+  case 2: document.write("Tuesday"); break;
+  default: document.write("Other");
+}
+<\/script>
+~~~
+<h3 class="s">Loops</h3>
+<ul>
+<li>[[while (control_expression) statement]]</li>
+<li>[[for (init; control; increment) statement]]: الـ init ممكن فيه declarations، بس الـ scope بتاع المتغيرات دي هو <b>السكريبت كله</b> (حسب السلايد).</li>
+<li>[[do statement while (control_expression)]]: بتتنفذ مرة واحدة على الأقل.</li>
+</ul>
+~~~run
+<script>
+for (var i = 1; i <= 3; i++) document.write("for " + i + "<br>");
+var k = 3;
+while (k > 0) { document.write("while " + k + "<br>"); k--; }
+var d = 10;
+do { document.write("do-while ran once, d = " + d + "<br>"); } while (d < 5);
+<\/script>
+~~~
+`,[
+['إيه الفرق بين == و ===؟',['مفيش فرق','=== من غير coercion','== من غير coercion','=== للأرقام بس'],1,'=== و !== نفس == و != بس من غير coercion.'],
+['5 == "5" بترجع؟',['true','false','error','NaN'],0,'الـ string بيتحول لرقم فتبقى true.'],
+['5 === "5" بترجع؟',['true','false','error','NaN'],1,'مفيش coercion والـ types مختلفة.'],
+['true == 1 بترجع؟',['true','false','error','undefined'],0,'الـ Boolean بيتحول لرقم 1.'],
+['أي قيمة بتعتبر false كـ control expression حسب السلايد؟',['"abc"','5','0','"false"'],2,'الـ number بيكون true إلا لو zero.'],
+['الـ string اللي بتعتبر false؟',['"hello"','"0" أو empty string','"1"','" " (space)'],1,'String is true unless it is empty or "0".'],
+['الـ do...while loop بتتنفذ على الأقل كام مرة؟',['صفر','مرة','مرتين','حسب الشرط'],1,'الشرط بيتشيك بعد التنفيذ فمرة واحدة على الأقل.'],
+['إيه الـ operators في الـ compound expressions؟',['== != <','&& || !','+ - *','=== !=='],1,'&&, ||, and !']
+],[
+{t:'اكتب function اسمها sumTo(n) ترجع مجموع الأرقام من 1 لحد n باستخدام for loop. مثال sumTo(4) ترجع 10.',name:'sumTo',start:'function sumTo(n) {\n  \n}',tests:[[[4],10],[[1],1],[[10],55],[[0],0]],sol:'function sumTo(n) {\n  var total = 0;\n  for (var i = 1; i <= n; i++)\n    total += i;\n  return total;\n}',hint:'var total = 0 وبعدين for من 1 لـ n'},
+{t:'اكتب function اسمها factorial(n) ترجع n! (حاصل ضرب 1 × 2 × ... × n). factorial(0) = 1.',name:'factorial',start:'function factorial(n) {\n  \n}',tests:[[[5],120],[[0],1],[[3],6],[[1],1]],sol:'function factorial(n) {\n  var r = 1;\n  while (n > 1) { r *= n; n--; }\n  return r;\n}',hint:'ابدأ بـ r = 1 وكمل ضرب'},
+{t:'اكتب function اسمها grade(score) ترجع "A" لو score >= 90، "B" لو >= 80، غير كده "C".',name:'grade',start:'function grade(score) {\n  \n}',tests:[[[95],'A'],[[90],'A'],[[85],'B'],[[80],'B'],[[50],'C']],sol:'function grade(score) {\n  if (score >= 90) return "A";\n  else if (score >= 80) return "B";\n  else return "C";\n}',hint:'if / else if / else'}
+]);
+
+sec('objects',4,'8. Objects',String.raw`
+<ul>
+<li>الـ objects بتتعمل بـ [[new]]. أبسط object بيستخدم الـ <b>Object constructor</b>:</li>
+</ul>
+~~~
+var myObject = new Object();
+~~~
+<ul>
+<li>الـ object الجديد <b>معندوش properties</b> (blank object)، وتقدر تضيف properties في <b>أي وقت</b>.</li>
+<li>الـ objects ممكن تتعمل nested (property نفسها تبقى object اتعمل بـ new).</li>
+<li>الوصول للـ properties بـ <b>dot notation</b> أو <b>array notation</b>.</li>
+<li>مسح property بـ [[delete]].</li>
+<li>الـ loop الخاصة بالـ objects (iterator): [[for (identifier in object) statement]].</li>
+</ul>
+~~~run
+<script>
+var myAirplane = new Object();
+myAirplane.make = "Cessna";
+myAirplane.model = "Centurian";
+
+var p1 = myAirplane.make;          // dot notation
+var property1 = myAirplane["model"]; // array notation
+document.write(p1 + " / " + property1 + "<br>");
+
+delete myAirplane.model;           // remove a property
+
+for (var prop in myAirplane)
+  document.write(prop + ": " + myAirplane[prop] + "<br />");
+<\/script>
+~~~
+<div class="tip">في الـ [[for...in]] الـ variable بتاخد <b>اسم الـ property</b> (key)، ولازم تستخدم array notation [[obj[prop]]] علشان توصل للقيمة.</div>
+`,[
+['إزاي نعمل blank object؟',['var o = new Object();','var o = Object[];','var o = {}.new','var o = object();'],0,'الـ Object constructor مع new.'],
+['إزاي نمسح property من object؟',['remove obj.prop','delete obj.prop','obj.prop = delete','obj.delete(prop)'],1,'A property can be deleted with delete.'],
+['أنهي واحدة طريقة صح للوصول لـ property؟',['obj.model فقط','obj["model"] فقط','الاتنين صح','مفيش'],2,'dot notation أو array notation.'],
+['الـ for (x in obj) الـ x بتاخد إيه؟',['قيم الـ properties','أسماء الـ properties','عدد الـ properties','أول property بس'],1,'بتعدي على أسماء الـ properties.'],
+['الـ blank object بيتعمل بـ new Object() فيه كام property؟',['0','1','حسب النوع','لا نهائي'],0,'The new object has no properties.'],
+['هل ينفع نضيف property لـ object بعد ما نعمله؟',['لأ','أيوه في أي وقت','بس وقت الإنشاء','بس لو const'],1,'Properties can be added to an object, any time.']
+],[
+{t:'اكتب function اسمها countProps(obj) ترجع عدد الـ properties في الـ object باستخدام for...in.',name:'countProps',start:'function countProps(obj) {\n  \n}',tests:[[[{a:1,b:2,c:3}],3],[[{}],0],[[{x:"hi"}],1]],sol:'function countProps(obj) {\n  var n = 0;\n  for (var p in obj) n++;\n  return n;\n}',hint:'for (var p in obj) n++;'},
+{t:'اكتب function اسمها makeCar(make, model) ترجع new Object فيه property make وproperty model.',name:'makeCar',start:'function makeCar(make, model) {\n  \n}',tests:[[['Fiat','Tipo'],{make:'Fiat',model:'Tipo'}],[['BMW','X5'],{make:'BMW',model:'X5'}]],sol:'function makeCar(make, model) {\n  var car = new Object();\n  car.make = make;\n  car.model = model;\n  return car;\n}',hint:'var car = new Object(); وبعدين car.make = make; ...'}
+]);
+
+sec('arrays',4,'9. Arrays',String.raw`
+<ul>
+<li>عناصر الـ Array ممكن تكون primitive values أو references لـ objects تانية.</li>
+<li>بتتعمل بطريقتين: بـ [[new Array(...)]] أو بـ <b>array literal</b>.</li>
+<li>الـ <b>length</b> ديناميكي، وبيتخزن في [[length]] property، وهي <b>writeable</b> (ينفع نكتب [[myList.length = 150;]]).</li>
+</ul>
+~~~run
+<script>
+var myList = new Array(24, "bread", true);
+var myList1 = [24, "bread", true];
+document.write(myList.length + " " + myList1.length + "<br>");
+myList.length = 5;   // length is writeable
+document.write(myList.length);
+<\/script>
+~~~
+<h3 class="s">Array Methods</h3>
+<table><tr><th class="l">Method</th><th>بتعمل إيه</th></tr>
+<tr><td class="l">join</td><td>بتجمع العناصر في string بفاصل. [[list.join(",")]]</td></tr>
+<tr><td class="l">sort</td><td>بتحول العناصر لـ strings وترتبها <b>alphabetical</b>. [[names.sort()]]</td></tr>
+<tr><td class="l">concat</td><td>[[list.concat(47, 26)]] بتضيف عناصر</td></tr>
+<tr><td class="l">slice</td><td>[[list.slice(2, 4)]] جزء من الـ array. و [[list.slice(2)]] من index 2 لحد الآخر</td></tr>
+<tr><td class="l">toString</td><td>بتحول العناصر لـ strings وتجمعهم بفاصلة، زي بالظبط [[join(", ")]]</td></tr>
+<tr><td class="l">reverse</td><td>[[newlist = list.reverse()]] بتعكس الترتيب</td></tr>
+<tr><td class="l">push / pop</td><td>إضافة / حذف من <b>آخر</b> الـ array</td></tr>
+<tr><td class="l">unshift / shift</td><td>إضافة / حذف من <b>أول</b> الـ array</td></tr></table>
+<p>وفيه <b>2D arrays</b> (nested arrays) يعني array عناصرها arrays تانية.</p>
+~~~run
+<script>
+var list = [2, 4, 6, 8, 10];
+document.write(list.join("-") + "<br>");           // 2-4-6-8-10
+document.write(list.slice(1, 3) + "<br>");         // 4,6
+document.write(list.slice(2) + "<br>");            // 6,8,10
+document.write(list.concat(47, 26) + "<br>");      // 2,4,6,8,10,47,26
+var names = ["Sam", "Ali", "Omar"];
+document.write(names.sort() + "<br>");             // Ali,Omar,Sam
+list.push(12); list.pop(); list.unshift(0); list.shift();
+document.write(list + "<br>");
+var grid = [[1, 2, 3], [4, 5, 6]];                 // 2D array
+document.write(grid[1][2]);                        // 6
+<\/script>
+~~~
+<div class="warn">الـ [[sort()]] بتحول العناصر لـ strings، فالأرقام [[10, 9, 1]] بتترتب [[1, 10, 9]] (alphabetical).</div>
+`,[
+['إزاي نعمل array؟',['new Array(24, "bread", true) أو array literal','Array.make()','array(1,2)','new List()'],0,'بـ new أو بـ array literal.'],
+['الـ length property في الـ Array؟',['read-only','writeable وديناميكي','ثابت بعد الإنشاء','مش موجود'],1,'myList.length = 150; ينفع.'],
+['list.slice(2, 4) على [0,1,2,3,4,5] بترجع؟',['[2,3]','[2,3,4]','[3,4]','[2,3,4,5]'],0,'من index 2 لحد قبل 4.'],
+['list.slice(2) بترجع؟',['العنصر اللي في index 2','من index 2 لحد الآخر','أول 2 عناصر','فارغ'],1,'slice(2) من index 2 للآخر.'],
+['push و pop بيشتغلوا على؟',['أول الـ array','آخر الـ array','النص','أي index'],1,'push/pop من الآخر، unshift/shift من الأول.'],
+['unshift بتعمل إيه؟',['بتضيف عنصر في الأول','بتمسح من الآخر','بتمسح من الأول','بتعكس'],0,'unshift بتضيف في أول الـ array، وshift بتمسح من الأول.'],
+['sort() بترتب إزاي؟',['numeric','تحول العناصر لـ strings وترتبها alphabetical','عشوائي','تنازلي'],1,'Coerces elements to strings and puts them in alphabetical order.'],
+['toString زي أنهي method؟',['join(", ")','concat','slice','sort'],0,'exactly like join(", ").']
+],[
+{t:'اكتب function اسمها sumArray(arr) ترجع مجموع كل عناصر الـ array.',name:'sumArray',start:'function sumArray(arr) {\n  \n}',tests:[[[[1,2,3]],6],[[[]],0],[[[10,-4]],6]],sol:'function sumArray(arr) {\n  var s = 0;\n  for (var i = 0; i < arr.length; i++)\n    s += arr[i];\n  return s;\n}',hint:'for loop على i من 0 لـ arr.length'},
+{t:'اكتب function اسمها lastItem(arr) ترجع آخر عنصر في الـ array (من غير ما تمسحه).',name:'lastItem',start:'function lastItem(arr) {\n  \n}',tests:[[[[1,2,3]],3],[[["a","b"]],"b"]],sol:'function lastItem(arr) {\n  return arr[arr.length - 1];\n}',hint:'arr[arr.length - 1]'},
+{t:'اكتب function اسمها joinDash(arr) ترجع العناصر متجمعة بـ "-" بينهم باستخدام join.',name:'joinDash',start:'function joinDash(arr) {\n  \n}',tests:[[[[1,2,3]],'1-2-3'],[[["a","b"]],'a-b']],sol:'function joinDash(arr) {\n  return arr.join("-");\n}',hint:'arr.join("-")'}
+]);
+
+sec('functions',4,'10. Functions',String.raw`
+<h3 class="s">الشكل العام</h3>
+~~~
+function function_name([formal_parameters]) {
+  -- body --
+  return value;
+}
+~~~
+<ul>
+<li>القيمة الراجعة هي الـ parameter بتاع [[return]].</li>
+<li>لو مفيش [[return]] أو الـ [[return]] من غير parameter: بترجع <b>undefined</b>.</li>
+<li>الـ variables اللي بتتعرف جوه الـ function (explicitly declared) تبقى <b>local</b>.</li>
+</ul>
+~~~run
+<script>
+function add(a, b) {
+  var total = a + b;       // local variable
+  return total;
+}
+function noReturn() { var x = 1; }
+document.write(add(2, 3) + "<br>");
+document.write(noReturn());    // undefined
+<\/script>
+~~~
+<h3 class="s">Parameters</h3>
+<ul>
+<li>الـ parameters بتتبعت <b>by value</b>، لكن لو اتبعت reference variable يبقى الـ semantics هي <b>pass-by-reference</b>.</li>
+<li><b>مفيش type checking</b> للـ parameters، ومفيش check على <b>عدد</b> الـ parameters.</li>
+<li>الـ actual parameters الزيادة بتتجاهل، والـ formal parameters الزيادة بتتحط <b>undefined</b>.</li>
+<li>كل الـ parameters بتتبعت في property array اسمها [[arguments]] ولها [[length]] property.</li>
+</ul>
+~~~run
+<script>
+function show(a, b) {
+  document.write("a=" + a + " b=" + b + " args=" + arguments.length + "<br>");
+}
+show(1, 2);          // a=1 b=2 args=2
+show(1);             // b is undefined
+show(1, 2, 3, 4);    // extra ignored for a,b but arguments.length = 4
+
+function change(o) { o.x = 99; }     // object passed by reference semantics
+var obj = new Object(); obj.x = 1;
+change(obj);
+document.write("obj.x = " + obj.x);  // 99
+<\/script>
+~~~
+`,[
+['لو function من غير return، بترجع إيه؟',['0','null','undefined','""'],2,'If there is no return, undefined is returned.'],
+['لو بعتنا arguments أكتر من الـ parameters؟',['error','الزيادة بتتجاهل','الزيادة بتتحط في آخر parameter','الـ function مبتتنفذش'],1,'Excess actual parameters are ignored.'],
+['لو بعتنا arguments أقل من الـ parameters؟',['error','الناقص بيبقى undefined','الناقص بيبقى 0','الناقص بيبقى null'],1,'Excess formal parameters are set to undefined.'],
+['الـ property array اللي بتتبعت فيها كل الـ parameters؟',['params','arguments','args','list'],1,'arguments وله length property.'],
+['هل JavaScript بتعمل type checking للـ parameters؟',['أيوه','لأ','في الأرقام بس','في الـ strings بس'],1,'There is no type checking of parameters, nor is the number of parameters checked.'],
+['المتغيرات اللي بتتعرف جوه function بـ var:',['global','local','static','constant'],1,'Variables explicitly declared in a function are local.'],
+['لما نبعت object لـ function:',['بتتعمل copy كاملة','semantics بتاعتها pass-by-reference','مينفعش','بتتحول لـ string'],1,'When a reference variable is passed, the semantics are pass-by-reference.']
+],[
+{t:'اكتب function اسمها countArgs() بدون parameters ترجع عدد الـ arguments اللي اتبعتلها (استخدم arguments.length).',name:'countArgs',start:'function countArgs() {\n  \n}',tests:[[[1,2,3],3],[[],0],[['a','b'],2]],sol:'function countArgs() {\n  return arguments.length;\n}',hint:'return arguments.length;'},
+{t:'اكتب function اسمها sumAll() تجمع كل الـ arguments اللي اتبعتلها (من غير ما تحدد parameters).',name:'sumAll',start:'function sumAll() {\n  \n}',tests:[[[1,2,3],6],[[],0],[[5,5],10]],sol:'function sumAll() {\n  var s = 0;\n  for (var i = 0; i < arguments.length; i++)\n    s += arguments[i];\n  return s;\n}',hint:'loop على arguments'}
+]);
+
+sec('dom',5,'11. The DOM & Execution Environment',String.raw`
+<h3 class="s">JavaScript Execution Environment</h3>
+<ul>
+<li>الـ <b>Window object</b> بيوفر أكبر enclosing referencing environment للـ scripts.</li>
+<li>الـ implicitly defined Window properties: [[document]] (reference للـ Document object اللي الـ window بتعرضه) و [[frames]] (array من references لـ frames الـ document).</li>
+<li>كل Document object عنده [[forms]]: array من references لـ forms الـ document، وكل form object عنده [[elements]] array فيه references لعناصر الـ form.</li>
+<li>الـ Document كمان عنده property arrays لـ <b>anchors</b> و <b>links</b> و <b>images</b>.</li>
+</ul>
+<h3 class="s">الـ Document Object Model (DOM)</h3>
+<ul>
+<li>الـ DOM هو <b>abstract model</b> بيعرّف الـ interface بين HTML documents والـ application programs، يعني <b>API</b>.</li>
+<li>أي language بتدعم DOM لازم يكون ليها <b>binding</b> لـ DOM constructs.</li>
+<li>في الـ JavaScript binding: عناصر XHTML بتتمثل كـ <b>objects</b>، والـ element <b>attributes</b> بتتمثل كـ <b>properties</b>.</li>
+</ul>
+~~~
+<input type="text" name="address">
+// = an object with two properties:
+//   type = "text"   and   name = "address"
+~~~
+<h3 class="s">إصدارات الـ DOM</h3>
+<table><tr><th class="l">Version</th><th>الحاجة المهمة</th></tr>
+<tr><td class="l">DOM 0</td><td>مدعوم من <b>كل</b> الـ JavaScript-enabled browsers</td></tr>
+<tr><td class="l">DOM 1</td><td>اتنشر سنة <b>1998</b></td></tr>
+<tr><td class="l">DOM 2</td><td>سنة <b>2000</b>. بيدعمه NS7 تقريباً بالكامل، و IE6 ناقصه حاجات مهمة. <b>جاب [[getElementById]]</b></td></tr>
+<tr><td class="l">DOM 3</td><td>سنة <b>2004</b>. بيدعم <b>keyboard event handling</b></td></tr>
+<tr><td class="l">DOM Level 4</td><td>أحدث W3C standard، سنة <b>2015</b></td></tr></table>
+<h3 class="s">DOM Structure</h3>
+<p>الـ documents في الـ DOM ليها شكل <b>tree</b>.</p>
+~~~
+<html>
+ <head><title>A simple document</title></head>
+ <body>
+  <table>
+   <tr><th>Breakfast</th><td>0</td><td>1</td></tr>
+   <tr><th>Lunch</th><td>1</td><td>0</td></tr>
+  </table>
+ </body>
+</html>
+
+html
+ |- head -> title
+ |- body -> table
+            |- tr -> th, td, td
+            |- tr -> th, td, td
+~~~
+~~~run
+<form name="myForm" action="">
+  <input type="text" name="address" value="Cairo">
+  <input type="button" name="pushMe" value="Click">
+</form>
+<script>
+document.write("forms: " + document.forms.length + "<br>");
+document.write("elements in form 0: " + document.forms[0].elements.length + "<br>");
+document.write("type = " + document.myForm.address.type + "<br>");
+document.write("name = " + document.myForm.address.name);
+<\/script>
+~~~
+`,[
+['الـ DOM هو؟',['لغة برمجة','API بيعرّف interface بين HTML documents والـ programs','browser','server'],1,'abstract model that defines the interface between HTML documents and application programs: an API.'],
+['إيه أكبر enclosing referencing environment للـ scripts؟',['Document','Window object','Form','Body'],1,'Window object.'],
+['الـ forms property في Document هي؟',['string','array من references للـ forms','number','function'],1,'forms: array of references to the forms of the document.'],
+['في الـ JavaScript binding للـ DOM، الـ attributes بتتمثل كـ؟',['objects','methods','properties','events'],2,'XHTML elements are represented as objects and element attributes as properties.'],
+['أنهي DOM version اللي جاب getElementById؟',['DOM 0','DOM 1','DOM 2','DOM 3'],2,'DOM 2 (سنة 2000) introduced getElementById.'],
+['أنهي version بيدعم keyboard event handling؟',['DOM 1','DOM 2','DOM 3','DOM 0'],2,'DOM 3 (2004).'],
+['DOM 1 اتنشر سنة؟',['1995','1998','2000','2004'],1,'DOM 1 was released in 1998.'],
+['أحدث W3C DOM standard حسب المحاضرة؟',['DOM Level 4 (2015)','DOM 3 (2004)','DOM 2 (2000)','DOM 5'],0,'DOM Level 4 is the latest W3C standard published in 2015.'],
+['الـ DOM بيمثل الـ document على شكل؟',['list','tree','table','stack'],1,'Documents in the DOM have a tree like structure.'],
+['أنهي DOM version مدعوم من كل JavaScript-enabled browsers؟',['DOM 0','DOM 2','DOM 3','DOM 4'],0,'DOM 0 is supported by all JavaScript-enabled browsers.']
+],[
+{kind:'fill',t:'كمل: كل Document object عنده array اسمها ____ فيها references لـ forms الـ document (اكتب الاسم بس).',ans:['forms'],sol:'forms',hint:'document.forms'},
+{kind:'fill',t:'اكتب الـ expression اللي بيوصل لأول element في أول form بالـ DOM address (حسب الـ arrays في المحاضرة).',ans:['document.forms[0].elements[0]'],sol:'document.forms[0].elements[0]',hint:'document.forms[0].elements[0]'}
+]);
+
+sec('access',5,'12. Element Access in JavaScript',String.raw`
+<p>فيه <b>3 طرق</b> للوصول لـ element:</p>
+<h3 class="s">1) DOM address</h3>
+~~~
+<form action="">
+  <input type="button" name="pushMe">
+</form>
+
+document.forms[0].elements[0]
+~~~
+<div class="warn"><b>المشكلة:</b> لو الـ document اتغير (اتضاف أو اتشال element) الـ address بيبوظ.</div>
+<h3 class="s">2) Element names</h3>
+<p>بيحتاج إن الـ element و <b>كل الـ ancestors</b> بتوعه (ما عدا body) يكون عندهم [[name]] attributes.</p>
+~~~
+<form name="myForm" action="">
+  <input type="button" name="pushMe">
+</form>
+
+document.myForm.pushMe
+~~~
+<h3 class="s">3) getElementById (اتعرفت في DOM 2)</h3>
+~~~
+<form action="">
+  <input type="button" id="pushMe">
+</form>
+
+document.getElementById("pushMe")
+~~~
+<div class="tip">الطريقة الأفضل: [[getElementById]] لأنها مبتتأثرش بتغيير الصفحة.</div>
+~~~run
+<form name="myForm" action="">
+  <input type="text" id="pushMe" name="pushMe" value="hello">
+</form>
+<script>
+document.write(document.forms[0].elements[0].value + " (DOM address)<br>");
+document.write(document.myForm.pushMe.value + " (element names)<br>");
+document.write(document.getElementById("pushMe").value + " (getElementById)");
+<\/script>
+~~~
+<h3 class="s">الـ Checkboxes و Radio buttons</h3>
+<p>الـ checkboxes والـ radio buttons ليهم <b>implicit array</b> اسمه هو الـ [[name]] بتاعهم:</p>
+~~~run
+<form id="toppingGroup">
+  <input type="checkbox" name="toppings" value="olives" checked> olives
+  <input type="checkbox" name="toppings" value="tomatoes" checked> tomatoes
+  <input type="checkbox" name="toppings" value="onions"> onions
+</form>
+<script>
+var numChecked = 0;
+var dom = document.getElementById("toppingGroup");
+for (var index = 0; index < dom.toppings.length; index++)
+  if (dom.toppings[index].checked)
+    numChecked++;
+document.write("Checked: " + numChecked);
+<\/script>
+~~~
+`,[
+['كام طريقة للوصول لـ element في المحاضرة؟',['2','3','4','5'],1,'DOM address, element names, getElementById.'],
+['إيه عيب الـ DOM address؟',['بطيء','بيبوظ لو الـ document اتغير','مش بيشتغل مع forms','محتاج names'],1,'Problem: document changes.'],
+['الـ element names بتحتاج؟',['الـ element بس يبقى عنده id','الـ element وكل ancestors (ما عدا body) عندهم name attributes','الـ form بس','مفيش شروط'],1,'requires the element and all of its ancestors (except body) to have name attributes.'],
+['أنهي طريقة الأفضل؟',['DOM address','element names','getElementById','كلهم زي بعض'],2,'getElementById defined in DOM 2.'],
+['إزاي نوصل لـ element اسمه pushMe جوه form اسمها myForm بـ element names؟',['document.myForm.pushMe','document.pushMe.myForm','myForm.document.pushMe','document.getElementByName("pushMe")'],0,'document.myForm.pushMe'],
+['الـ checkboxes ليهم implicit array باسم؟',['الـ id','الـ name بتاعهم','checkbox','list'],1,'Checkboxes and radio buttons have an implicit array, which has their name.'],
+['إزاي نعد الـ checkboxes اللي checked؟',['loop على الـ implicit array ونشيك .checked','نستخدم getTime','نستخدم prompt','مينفعش'],0,'for loop على dom.toppings[index].checked']
+],[
+{kind:'fill',t:'اكتب الـ expression اللي بيجيب element الـ id بتاعه "pushMe" بـ getElementById.',ans:['document.getElementById("pushMe")'],sol:'document.getElementById("pushMe")',hint:'document.getElementById("pushMe")'},
+{kind:'fill',t:'form اسمها myForm وجواها button اسمه pushMe. اكتب الـ element names expression للوصول للـ button.',ans:['document.myForm.pushMe'],sol:'document.myForm.pushMe',hint:'document.myForm.pushMe'}
+]);
+
+sec('events',5,'13. Events & Event Handling',String.raw`
+<h3 class="s">التعريفات (مهمة جداً للكويز)</h3>
+<ul>
+<li><b>Event:</b> إخطار (notification) إن حاجة معينة حصلت، سواء مع الـ browser أو من عمل المستخدم.</li>
+<li><b>Event handler:</b> script بيتنفذ تلقائياً (implicitly) لما الـ event يحصل.</li>
+<li><b>Registration:</b> عملية ربط الـ event handler بالـ event.</li>
+</ul>
+<div class="warn">متستخدمش [[document.write]] جوه event handler لأن الـ output ممكن يتكتب <b>فوق</b> الصفحة (on top of the display).</div>
+<h3 class="s">Events و الـ Tag Attributes</h3>
+<table><tr><th class="l">Event</th><th class="l">Tag Attribute</th></tr>
+<tr><td class="l">blur</td><td class="l">onblur</td></tr><tr><td class="l">change</td><td class="l">onchange</td></tr>
+<tr><td class="l">click</td><td class="l">onclick</td></tr><tr><td class="l">focus</td><td class="l">onfocus</td></tr>
+<tr><td class="l">load</td><td class="l">onload</td></tr><tr><td class="l">mousedown</td><td class="l">onmousedown</td></tr>
+<tr><td class="l">mousemove</td><td class="l">onmousemove</td></tr><tr><td class="l">mouseout</td><td class="l">onmouseout</td></tr>
+<tr><td class="l">mouseover</td><td class="l">onmouseover</td></tr><tr><td class="l">mouseup</td><td class="l">onmouseup</td></tr>
+<tr><td class="l">select</td><td class="l">onselect</td></tr><tr><td class="l">submit</td><td class="l">onsubmit</td></tr>
+<tr><td class="l">unload</td><td class="l">onunload</td></tr></table>
+<p>نفس الـ attribute ممكن يظهر في أكتر من tag مختلف، مثلاً [[onclick]] ممكن يبقى في [[<a>]] و [[<input>]].</p>
+<h3 class="s">الـ Focus</h3>
+<p>الـ text element بيجيله <b>focus</b> بـ 3 طرق:</p>
+<ol><li>المستخدم يحط الـ mouse cursor عليه ويدوس left button.</li><li>المستخدم يعمل <b>tab</b> ليه.</li><li>بتنفيذ الـ <b>focus method</b>: [[document.forms[0].elements[0].focus();]]</li></ol>
+<h3 class="s">Registration of Event Handler</h3>
+<p>بنربط الـ handler بإننا نحط الـ script في event <b>tag attribute</b>:</p>
+~~~run
+<input type="button" value="Alert click" onclick="alert('Mouse click!');">
+<input type="button" value="Call a handler" onclick="myHandler();">
+<script>
+function myHandler() { alert("myHandler ran"); }
+<\/script>
+~~~
+`,[
+['الـ Event هو؟',['script بيتنفذ','إخطار إن حاجة حصلت','ربط handler بـ event','tag attribute'],1,'An event is a notification that something specific has occurred.'],
+['الـ Event handler هو؟',['إخطار','script بيتنفذ implicitly لما event يحصل','function لازم ننده عليها','browser'],1,'script that is implicitly executed in response to the event.'],
+['ربط الـ handler بالـ event اسمه؟',['Registration','Binding','Linking','Handling'],0,'The process of connecting an event handler to an event is called registration.'],
+['ليه ممنوع document.write في event handler؟',['بطيئة','الـ output ممكن يبقى فوق الـ display','مش مدعومة','بتمسح الـ events'],1,'because the output may go on top of the display.'],
+['الـ tag attribute بتاع الـ click event؟',['onpress','onclick','onmouse','click'],1,'click → onclick.'],
+['أنهي دول مش في جدول الـ events في المحاضرة؟',['blur','submit','dblclick','unload'],2,'dblclick مش موجود في الجدول: blur, change, click, focus, load, mousedown, mousemove, mouseout, mouseover, mouseup, select, submit, unload.'],
+['الـ text element بيجيله focus بكام طريقة؟',['1','2','3','4'],2,'الماوس + الضغط، tab، أو focus method.'],
+['الـ attribute onclick ينفع يتحط في؟',['<a> فقط','<input> فقط','<a> و <input>','<body>'],2,'The same attribute can appear in several different tags: onclick in <a> and <input>.'],
+['إزاي بنعمل focus لأول element في أول form بالكود؟',['document.forms[0].elements[0].focus();','document.focus();','focus(forms[0]);','elements.focus();'],0,'document.forms[0].elements[0].focus();']
+],[
+{kind:'fill',t:'كمل: الـ event اللي بيتفعل لما تحميل الـ document يخلص اسمه ____ (والـ attribute بتاعه onload). اكتب اسم الـ event.',ans:['load'],sol:'load',hint:'load'},
+{kind:'fill',t:'اكتب الـ tag attribute المقابل للـ event اللي اسمه change.',ans:['onchange'],sol:'onchange',hint:'on + اسم الـ event'}
+]);
+
+sec('handlers',5,'14. Handling Events & Form Validation',String.raw`
+<h3 class="s">Events من الـ Body Elements</h3>
+<p>أكتر events بيعملها الـ body: <b>load</b> و <b>unload</b>. مثال الـ <b>load event</b>: بيتفعل لما تحميل الـ document يخلص (load.htm).</p>
+~~~run
+<body onload="document.getElementById('msg').innerHTML = 'Page finished loading (load event)'">
+<p id="msg">Loading...</p>
+</body>
+~~~
+<h3 class="s">Events من الـ Button Elements</h3>
+<ul>
+<li><b>Plain buttons:</b> بنستخدم [[onclick]] property.</li>
+<li><b>Radio buttons - مثال 1</b> (radio_click.htm): الـ handler اتسجل في الـ <b>markup</b>، فالـ button اللي اتداس عليه ممكن يتبعت للـ handler <b>كـ parameter</b>.</li>
+<li><b>Radio buttons - مثال 2</b> (radio_click2.htm): الـ handler اتسجل بإنه اتعمله <b>assign</b> لـ property من JavaScript objects المرتبطة بـ XHTML elements.</li>
+</ul>
+<table><tr><th>تسجيل الـ handler بـ assign لـ event property</th></tr>
+<tr><td><b>العيب:</b> مفيش طريقة نستخدم <b>parameters</b>.</td></tr>
+<tr><td><b>المميزات (2):</b><br>1) كويس نفصل الـ HTML عن الـ JavaScript.<br>2) الـ handler ممكن <b>يتغير</b> أثناء الاستخدام.</td></tr></table>
+~~~run
+<form>
+  <input type="radio" name="color" value="red" onclick="show(this)"> Red
+  <input type="radio" name="color" value="blue" onclick="show(this)"> Blue
+</form>
+<p id="out">Pick one</p>
+<script>
+function show(btn) {            // markup registration: element passed as a parameter
+  document.getElementById("out").innerHTML = "You chose: " + btn.value;
+}
+<\/script>
+~~~
+~~~run
+<form id="f">
+  <input type="radio" name="sz" value="small"> Small
+  <input type="radio" name="sz" value="large"> Large
+</form>
+<p id="out2">Pick one</p>
+<script>
+function handler() { document.getElementById("out2").innerHTML = "Chosen: " + this.value; }
+var radios = document.getElementById("f").sz;   // implicit array
+for (var i = 0; i < radios.length; i++)
+  radios[i].onclick = handler;        // property registration: no parameters possible
+<\/script>
+~~~
+<h3 class="s">Events من Textbox و Password</h3>
+<p><b>The Focus Event:</b> ممكن نستخدمه نكتشف تغييرات غير مسموحة في text box بإننا نعمل <b>blur</b> للـ element كل ما ياخد focus (nochange.htm).</p>
+<h3 class="s">Checking Form Input</h3>
+<p>استخدام ممتاز للـ JavaScript لأنها بتلاقي الأخطاء <b>قبل</b> ما الـ form يتبعت للـ server.</p>
+<p>الحاجات اللي لازم تتعمل:</p>
+<ol>
+<li>تكتشف الـ error وتعمل <b>alert</b> message.</li>
+<li>تحط الـ element في focus بـ <b>focus function</b> (بتحط الـ cursor فيه).</li>
+<li>تعمل <b>select</b> للـ element بـ <b>select function</b> (بتعمل highlight للنص).</li>
+</ol>
+<div class="warn">علشان الـ form يفضل active بعد ما الـ handler يخلص، الـ handler لازم <b>يرجع false</b>.</div>
+<ul>
+<li><b>Example 1 - comparing passwords</b> (pswd_chk.htm): الـ form فيه password boxes اتنين + Reset و Submit، والـ handler بيتفعل من الـ <b>Submit</b> button.</li>
+<li><b>Example 2 - format of name and phone</b> (validator.htm): الـ handler بيتفعل من الـ <b>change</b> event للـ text boxes بتاعة الاسم ورقم التليفون.</li>
+</ul>
+~~~run
+<form onsubmit="return chkPswd()">
+  Password: <input type="password" id="p1"><br>
+  Again: <input type="password" id="p2"><br>
+  <input type="reset"> <input type="submit">
+</form>
+<script>
+function chkPswd() {
+  var a = document.getElementById("p1"), b = document.getElementById("p2");
+  if (a.value != b.value) {
+    alert("The two passwords you entered are not the same");
+    a.focus();       // put the cursor in the element
+    a.select();      // highlight the text
+    return false;    // keep the form active (do not submit)
+  }
+  alert("Passwords match - form would be submitted");
+  return false;      // (demo only: stay on this page)
+}
+<\/script>
+~~~
+<div class="tip">الـ Pattern Matching بالـ Regular Expressions: المحاضرة بتقول اقرأ Section 4.12 صفحة 178 من الكتاب.</div>
+`,[
+['أكتر events بتحصل من الـ body elements؟',['click و focus','load و unload','blur و change','select و submit'],1,'Events most often created by body elements are load and unload.'],
+['الـ plain button بنستخدم معاه؟',['onclick property','onload','onchange','onsubmit'],0,'Plain Buttons – use the onclick property.'],
+['عيب تسجيل الـ handler بـ assign لـ event property؟',['بطيء','مفيش طريقة نستخدم parameters','مش بيشتغل مع radio','بيمسح الـ HTML'],1,'there is no way to use parameters.'],
+['ميزة تسجيل الـ handler بـ assign لـ event property؟',['فصل HTML عن JavaScript وإمكانية تغيير الـ handler أثناء الاستخدام','بيبعت parameters','أسرع','بيشتغل من غير JavaScript'],0,'1) keep HTML and JavaScript separate 2) the handler could be changed during use.'],
+['لما الـ handler اتسجل في الـ markup، الـ radio button اللي اتداس عليه يتبعت للـ handler؟',['مينفعش','كـ parameter','كـ global','كـ return value'],1,'The handler is registered in the markup, so the particular button that was clicked can be sent to the handler as a parameter.'],
+['إزاي نخلي الـ form يفضل active بعد الـ handler؟',['نرجع true','نرجع false','نعمل alert','نعمل select'],1,'the handler must return false.'],
+['الخطوات الصح لـ checking form input؟',['alert ثم focus ثم select','submit ثم alert','select ثم submit','focus فقط'],0,'1) detect error and alert 2) focus 3) select.'],
+['الـ select function بتعمل إيه؟',['بتحط الـ cursor','بتعمل highlight للنص في الـ element','بتمسح النص','بتبعت الـ form'],1,'select function highlights the text in the element.'],
+['الـ focus function بتعمل إيه؟',['بتعمل highlight','بتحط الـ cursor في الـ element','بتمسح','بتقفل الـ page'],1,'focus function puts the cursor in the element.'],
+['الـ validator.htm بيتفعل من أنهي event؟',['click على Submit','change للـ text boxes','load','unload'],1,'The event handler will be triggered by the change event of the text boxes.'],
+['الـ pswd_chk.htm الـ handler بيتفعل من؟',['change event','Submit button','load event','focus event'],1,'The event handler is triggered by the Submit button.'],
+['ليه checking form input استخدام كويس للـ JavaScript؟',['علشان بتلاقي الأخطاء قبل ما الـ form يتبعت للـ server','علشان بتعدل الـ server','علشان بتحمي الـ database','علشان أسرع في الـ upload'],0,'finds errors in form input before it is sent to the server for processing.']
+],[
+{kind:'fill',t:'الـ handler بتاع validation لازم يعمل إيه في آخره علشان الـ form ميتبعتش؟ اكتب statement.',ans:['return false'],sol:'return false;',hint:'return ...'},
+{kind:'fill',t:'اكتب statement اللي بيحط الـ cursor في element اسمه a (استخدم الـ focus function).',ans:['a.focus()'],sol:'a.focus();',hint:'a.focus()'}
+]);
+</script>
+<script>
+/* ---------- app ---------- */
+var main=$('#main'),nav=$('#nav');
+var FINAL={id:'final',title:'Final Exam (20 Q)',lec:0},CHEAT={id:'cheat',title:'Cheat Sheet',lec:0};
+function normF(s){return s.toLowerCase().replace(/\s+/g,'').replace(/'/g,'"').replace(/;+$/,'')}
+function buildNav(){
+  var h='<h3>Start</h3><a href="#home">&#127968; Home</a>';
+  [4,5].forEach(function(L){
+    h+='<h3>Lecture '+L+' - '+(L==4?'Basics of JavaScript':'JavaScript: DOM')+'</h3>';
+    S.forEach(function(s){if(s.lec==L){var d=store('done:'+s.id);h+='<a href="#'+s.id+'" data-id="'+s.id+'">'+s.title+(d?'<span class="d">&#10003;</span>':'')+'</a>'}});
+  });
+  h+='<h3>Review</h3><a href="#cheat" data-id="cheat">&#128203; Cheat Sheet</a><a href="#final" data-id="final">&#127942; Final Exam</a>';
+  nav.innerHTML=h;
+  var done=S.filter(function(s){return store('done:'+s.id)}).length;
+  $('#prog i').style.width=(done/S.length*100)+'%';$('#pct').textContent=done+'/'+S.length+' sections';
+}
+function qHtml(q,i,pre){
+  var h='<div class="q" data-a="'+q[2]+'" id="'+pre+i+'"><div class="qt">'+(i+1)+'. '+inl(q[0])+'</div>';
+  q[1].forEach(function(o,j){h+='<label><input type="radio" name="'+pre+i+'" value="'+j+'"> '+inl(esc(o))+'</label>'});
+  return h+'<div class="ex">&#128161; '+inl(q[3])+'</div></div>';
+}
+function wireQuiz(box,onDone,total){
+  var answered=0,score=0;
+  box.querySelectorAll('.q').forEach(function(qq){
+    qq.addEventListener('change',function(e){
+      if(qq.classList.contains('done'))return;
+      var v=+e.target.value,a=+qq.dataset.a;
+      qq.classList.add('done');answered++;
+      var ls=qq.querySelectorAll('label');
+      ls[a].classList.add('ok');if(v!=a)ls[v].classList.add('no');else score++;
+      qq.querySelectorAll('input').forEach(function(i){i.disabled=true});
+      if(answered==total)onDone(score,total);
+    });
+  });
+}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function shufOpts(q){var idx=shuffle(q[1].map(function(_,i){return i}));return [q[0],idx.map(function(i){return q[1][i]}),idx.indexOf(q[2]),q[3]]}
+function run(code,name,args){
+  var f=new Function(code+'\n;return typeof '+name+'==="function"?'+name+':undefined;')();
+  if(!f)throw new Error('الـ function '+name+' مش موجودة');
+  return f.apply(null,args);
+}
+function eq(a,b){if(typeof a=='number'&&typeof b=='number'){return Math.abs(a-b)<1e-9||(a!==a&&b!==b)}return JSON.stringify(a)===JSON.stringify(b)}
+function fmt(v){return v===undefined?'undefined':JSON.stringify(v)}
+function exHtml(e,i,id){
+  var h='<div class="exr" id="ex'+id+i+'"><b>تمرين '+(i+1)+':</b> '+inl(e.t)+'<br><br>';
+  if(e.kind=='fill')h+='<input type="text" placeholder="اكتب إجابتك هنا" id="in'+id+i+'">';
+  else h+='<textarea spellcheck="false" id="in'+id+i+'">'+esc(e.start)+'</textarea>';
+  h+='<br><button class="b" data-chk="'+id+':'+i+'">Check &#10003;</button><div class="res" id="res'+id+i+'"></div>';
+  h+='<details><summary>تلميح / الحل</summary><p>تلميح: '+inl(esc(e.hint))+'</p><pre>'+esc(e.sol)+'</pre></details></div>';
+  return h;
+}
+document.addEventListener('click',function(ev){
+  var b=ev.target.closest('button');if(!b||!b.dataset.chk)return;
+  var p=b.dataset.chk.split(':'),s=S.filter(function(x){return x.id==p[0]})[0],e=s.ex[+p[1]];
+  var res=document.getElementById('res'+p[0]+p[1]),inp=document.getElementById('in'+p[0]+p[1]).value;
+  if(e.kind=='fill'){
+    var ok=e.ans.some(function(a){return normF(a)===normF(inp)});
+    res.innerHTML=ok?'<span class="p">&#10004; صح!</span>':'<span class="f">&#10008; لسه، جرب تاني (شوف التلميح)</span>';
+    if(ok)store('ex:'+p[0]+p[1],1);
+    return;
+  }
+  var out='',pass=0;
+  try{
+    e.tests.forEach(function(t){
+      var got;try{got=run(inp,e.name,t[0])}catch(er){throw er}
+      var okk=eq(got,t[1]);if(okk)pass++;
+      var shown=t[0].map(fmt).join(', ');
+      out+=(okk?'<span class="p">&#10004; ':'<span class="f">&#10008; ')+e.name+'('+shown+') => '+fmt(got)+(okk?'':'   (expected '+fmt(t[1])+')')+'</span>\n';
+    });
+  }catch(er){out='<span class="f">Error: '+esc(String(er.message))+'</span>'}
+  if(pass==e.tests.length){out+='\n<span class="p">&#127881; كل الـ tests نجحت!</span>';store('ex:'+p[0]+p[1],1)}
+  res.innerHTML=out;
+});
+function setActive(id){nav.querySelectorAll('a').forEach(function(a){a.classList.toggle('on',a.dataset.id==id||(id=='home'&&a.getAttribute('href')=='#home'))})}
+function page(id){
+  nav.classList.remove('open');window.scrollTo(0,0);setActive(id);
+  if(id=='home'||!id)return home();
+  if(id=='final')return final();
+  if(id=='cheat')return cheat();
+  var i=S.findIndex(function(s){return s.id==id});if(i<0)return home();
+  var s=S[i];tid=0;
+  var h='<div class="card"><span class="lec">Lecture '+s.lec+'</span><h2>'+s.title+'</h2>'+render2(s.body)+'</div>';
+  h+='<div class="card"><h2>&#10067; Quiz</h2><p>اختار الإجابة وهتظهرلك النتيجة والشرح على طول.</p><div id="qz">'+s.quiz.map(function(q,k){return qHtml(q,k,'q'+s.id)}).join('')+'</div><div class="score" id="sc"></div></div>';
+  h+='<div class="card"><h2>&#128221; Practice</h2>'+s.ex.map(function(e,k){return exHtml(e,k,s.id)}).join('')+'</div>';
+  h+='<div class="nextp">'+(i>0?'<a href="#'+S[i-1].id+'"><button class="b g">&rarr; '+S[i-1].title+'</button></a>':'<span></span>')+(i<S.length-1?'<a href="#'+S[i+1].id+'"><button class="b">'+S[i+1].title+' &larr;</button></a>':'<a href="#final"><button class="b">Final Exam &larr;</button></a>')+'</div>';
+  main.innerHTML=h;
+  main.querySelectorAll('.try textarea').forEach(function(t){runTry(t.id)});
+  wireQuiz($('#qz'),function(sc,t){$('#sc').innerHTML='نتيجتك: '+sc+' / '+t+(sc==t?' &#127881; ممتاز!':'');store('done:'+s.id,1);store('score:'+s.id,sc+'/'+t);buildNav();setActive(s.id)},s.quiz.length);
+}
+function home(){
+  var h='<div class="hero"><span class="lec" style="background:#fff;color:#282a35">Web Programming</span><h2>JavaScript: Basics &amp; DOM</h2><p>شرح + أمثلة تجربها بنفسك + Quiz + تمارين + امتحان نهائي. مغطي <b>Lecture 4 (The Basics of JavaScript)</b> و <b>Lecture 5 (JavaScript: DOM)</b> بس، والمعلومات مطابقة للسلايدات.</p></div>';
+  [4,5].forEach(function(L){
+    h+='<h3 class="s">Lecture '+L+' - '+(L==4?'The Basics of JavaScript':'JavaScript: DOM')+'</h3><div class="grid">';
+    S.forEach(function(s){if(s.lec==L){var sc=store('score:'+s.id);h+='<a href="#'+s.id+'">'+s.title+'<small>'+(sc?'&#10003; Quiz '+sc:s.quiz.length+' أسئلة + '+s.ex.length+' تمارين')+'</small></a>'}});
+    h+='</div>';
+  });
+  h+='<h3 class="s">قبل الكويز</h3><div class="grid"><a href="#cheat">&#128203; Cheat Sheet<small>ملخص سريع لكل حاجة</small></a><a href="#final">&#127942; Final Exam<small>20 سؤال عشوائي من كل المحاضرتين</small></a></div>';
+  main.innerHTML=h;
+}
+function cheat(){
+  main.innerHTML='<div class="card"><h2>&#128203; Cheat Sheet</h2>'+render2(String.raw`
+<h3 class="s">Lecture 4</h3>
+<ul>
+<li>LiveScript (Netscape) &rarr; JavaScript (1995) &rarr; ECMA-262. Related to Java through syntax only.</li>
+<li>Dynamically typed, interpreted, executed entirely by the browser, no Java VM.</li>
+<li>Identifier: letter or underscore, then letters/underscores/digits. Case sensitive. Comments: [[//]] and [[/* */]].</li>
+<li>5 primitives: <b>Number, String, Boolean, Undefined, Null</b>. Numbers = double-precision floating point.</li>
+<li>[[let]] has block scope, [[var]] does not.</li>
+<li>Precedence: [[++ -- unary-]] &gt; [[* / %]] &gt; [[binary + -]].</li>
+<li>NaN != anything, even itself. Test with [[isNaN(x)]].</li>
+<li>[[+]] with a string = catenation. Other numeric operators convert strings to numbers (NaN if impossible).</li>
+<li>[[charAt(n)]], [[indexOf(c)]], [[substring(a,b)]], [[toLowerCase()]], [[toUpperCase()]], [[length]].</li>
+<li>Date: [[getMonth()]] 0-11, [[getDay()]] 0-6, [[getHours()]] 0-23, [[getMinutes()]] 0-59, [[getMilliseconds()]] 0-999, [[getTime()]] = ms since Jan 1 1970.</li>
+<li>[[alert]]: OK only. [[confirm]]: OK/Cancel, returns Boolean. [[prompt]]: text box, returns the text, 2nd parameter = default.</li>
+<li>Falsy: string empty or "0", number 0. [[===]] and [[!==]] = no coercion.</li>
+<li>Loops: [[while]], [[for]], [[do...while]], [[for (x in obj)]]. Objects: [[new Object()]], dot / array notation, [[delete]].</li>
+<li>Arrays: [[join sort concat slice toString reverse push pop unshift shift]]. [[sort]] = alphabetical (coerces to strings).</li>
+<li>Functions: no return = undefined. Params by value (references behave pass-by-reference). No type or count checking. Extra actual ignored, missing formal = undefined. [[arguments]] has [[length]].</li>
+</ul>
+<h3 class="s">Lecture 5</h3>
+<ul>
+<li>Window = largest enclosing environment. [[document]], [[frames]]. Document has [[forms]] (each with [[elements]]), [[anchors]], [[links]], [[images]].</li>
+<li>DOM = API. Elements &rarr; objects, attributes &rarr; properties. Document = tree.</li>
+<li>DOM 0 (all browsers), DOM 1 (1998), DOM 2 (2000, getElementById), DOM 3 (2004, keyboard events), DOM 4 (2015, latest W3C).</li>
+<li>Element access: (1) DOM address [[document.forms[0].elements[0]]] (breaks when document changes), (2) element names [[document.myForm.pushMe]] (all ancestors except body need name), (3) [[getElementById]] (best).</li>
+<li>Checkbox / radio: implicit array with their name.</li>
+<li>Event = notification. Event handler = script run on event. Registration = connecting them. No document.write in a handler.</li>
+<li>Body events: load, unload. Buttons: onclick. Textbox: focus / blur / change.</li>
+<li>Property registration: + separate HTML from JS, + can change handler; - no parameters. Markup registration: can pass the element as a parameter.</li>
+<li>Validation: alert &rarr; [[focus()]] &rarr; [[select()]] &rarr; [[return false]].</li>
+</ul>`)+'</div>';
+}
+function final(){
+  var pool=[];S.forEach(function(s){s.quiz.forEach(function(q){pool.push(q)})});
+  var qs=shuffle(pool).slice(0,20).map(shufOpts);
+  main.innerHTML='<div class="card"><h2>&#127942; Final Exam</h2><p>20 سؤال عشوائي من كل المحاضرتين. كل ما تدخل الصفحة من جديد (refresh) هتاخد أسئلة مختلفة.</p><div id="fq">'+qs.map(function(q,k){return qHtml(q,k,'f')}).join('')+'</div><div class="score" id="fs"></div><button class="b" onclick="page(\'final\')">&#8635; امتحان جديد</button></div>';
+  wireQuiz($('#fq'),function(sc,t){var pc=Math.round(sc/t*100);$('#fs').innerHTML='نتيجتك: '+sc+' / '+t+' ('+pc+'%) '+(pc>=85?'&#127881; جاهز للكويز!':pc>=60?'&#128077; كويس، راجع الأخطاء':'&#128218; راجع الشرح وجرب تاني');var best=store('final')||0;if(sc>best)store('final',sc)},qs.length);
+}
+window.addEventListener('hashchange',function(){page(location.hash.slice(1))});
+$('#menu').addEventListener('click',function(){nav.classList.toggle('open')});
+buildNav();page(location.hash.slice(1)||'home');
+</script>
+</body>
+</html>
